@@ -17,7 +17,7 @@ In order to provide custom logger implementation, the `AbstractLogger` class mus
 
 ```python
 import structlog
-from swaggerpetstoreopenapi30.logging.sdk_logger import AbstractLogger
+from ccipdirectoryandconfigurationrestapiv1.logging.sdk_logger import AbstractLogger
 
 
 class CustomLogger(AbstractLogger):
@@ -38,7 +38,7 @@ class CustomLogger(AbstractLogger):
 Following is how the custom logger implementation can be injected in the SDK client.
 
 ```python
-client = Swaggerpetstoreopenapi30Client(
+client = Ccipdirectoryandconfigurationrestapiv1Client(
     logging_configuration=LoggingConfiguration(
         logger=CustomLogger()
     )

@@ -16,8 +16,6 @@ The following parameters are configurable for the API Client:
 | retry_methods | `Array of string` | The http methods on which retry is to be done. <br> **Default: ["GET", "PUT"]** |
 | proxy_settings | [`ProxySettings`](../doc/proxy-settings.md) | Optional proxy configuration to route HTTP requests through a proxy server. |
 | logging_configuration | [`LoggingConfiguration`](../doc/logging-configuration.md) | The SDK logging configuration for API calls |
-| petstore_auth_credentials | [`PetstoreAuthCredentials`](auth/oauth-2-implicit-grant.md) | The credential object for OAuth 2 Implicit Grant |
-| api_key_credentials | [`ApiKeyCredentials`](auth/custom-header-signature.md) | The credential object for Custom Header Signature |
 
 The API client can be initialized as follows:
 
@@ -26,27 +24,13 @@ The API client can be initialized as follows:
 ```python
 import logging
 
-from swaggerpetstoreopenapi30.configuration import Environment
-from swaggerpetstoreopenapi30.http.auth.api_key import ApiKeyCredentials
-from swaggerpetstoreopenapi30.http.auth.petstore_auth import PetstoreAuthCredentials
-from swaggerpetstoreopenapi30.logging.configuration.api_logging_configuration import LoggingConfiguration
-from swaggerpetstoreopenapi30.logging.configuration.api_logging_configuration import RequestLoggingConfiguration
-from swaggerpetstoreopenapi30.logging.configuration.api_logging_configuration import ResponseLoggingConfiguration
-from swaggerpetstoreopenapi30.models.oauth_scope_petstore_auth import OauthScopePetstoreAuth
-from swaggerpetstoreopenapi30.swaggerpetstoreopenapi_30_client import Swaggerpetstoreopenapi30Client
+from ccipdirectoryandconfigurationrestapiv1.ccipdirectoryandconfigurationrestapiv_1_client import Ccipdirectoryandconfigurationrestapiv1Client
+from ccipdirectoryandconfigurationrestapiv1.configuration import Environment
+from ccipdirectoryandconfigurationrestapiv1.logging.configuration.api_logging_configuration import LoggingConfiguration
+from ccipdirectoryandconfigurationrestapiv1.logging.configuration.api_logging_configuration import RequestLoggingConfiguration
+from ccipdirectoryandconfigurationrestapiv1.logging.configuration.api_logging_configuration import ResponseLoggingConfiguration
 
-client = Swaggerpetstoreopenapi30Client(
-    petstore_auth_credentials=PetstoreAuthCredentials(
-        oauth_client_id='OAuthClientId',
-        oauth_redirect_uri='OAuthRedirectUri',
-        oauth_scopes=[
-            OauthScopePetstoreAuth.WRITEPETS,
-            OauthScopePetstoreAuth.READPETS
-        ]
-    ),
-    api_key_credentials=ApiKeyCredentials(
-        api_key='api_key'
-    ),
+client = Ccipdirectoryandconfigurationrestapiv1Client(
     environment=Environment.PRODUCTION,
     logging_configuration=LoggingConfiguration(
         log_level=logging.INFO,
@@ -63,15 +47,15 @@ client = Swaggerpetstoreopenapi30Client(
 ## Environment-Based Client Initialization
 
 ```python
-from swaggerpetstoreopenapi30.swaggerpetstoreopenapi_30_client import Swaggerpetstoreopenapi30Client
+from ccipdirectoryandconfigurationrestapiv1.ccipdirectoryandconfigurationrestapiv_1_client import Ccipdirectoryandconfigurationrestapiv1Client
 
 # Specify the path to your .env file if it’s located outside the project’s root directory.
-client = Swaggerpetstoreopenapi30Client.from_environment(dotenv_path='/path/to/.env')
+client = Ccipdirectoryandconfigurationrestapiv1Client.from_environment(dotenv_path='/path/to/.env')
 ```
 
 See the [Environment-Based Client Initialization](../doc/environment-based-client-initialization.md) section for details.
 
-## Swagger Petstore - OpenAPI 3.0 Client
+## CCIP directory and configuration REST API (v1) Client
 
 The gateway for the SDK. This class acts as a factory for the Apis and also holds the configuration of the SDK.
 
@@ -79,7 +63,7 @@ The gateway for the SDK. This class acts as a factory for the Apis and also hold
 
 | Name | Description |
 |  --- | --- |
-| pet | Gets PetApi |
-| store | Gets StoreApi |
-| user | Gets UserApi |
+| chains | Gets ChainsApi |
+| tokens | Gets TokensApi |
+| lanes | Gets LanesApi |
 

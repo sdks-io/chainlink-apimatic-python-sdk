@@ -15,10 +15,10 @@ Represents the proxy server configurations for API calls.
 ## Usage Example
 
 ```python
-from swaggerpetstoreopenapi30.swaggerpetstoreopenapi_30_client import Swaggerpetstoreopenapi30Client
-from swaggerpetstoreopenapi30.http.proxy_settings import ProxySettings
+from ccipdirectoryandconfigurationrestapiv1.ccipdirectoryandconfigurationrestapiv_1_client import Ccipdirectoryandconfigurationrestapiv1Client
+from ccipdirectoryandconfigurationrestapiv1.http.proxy_settings import ProxySettings
 
-client = Swaggerpetstoreopenapi30Client(
+client = Ccipdirectoryandconfigurationrestapiv1Client(
     proxy_settings=ProxySettings(
         address='http://localhost',
         port=8888,
